@@ -1,6 +1,6 @@
 # SPEC 02 — Home: landing page del template en `/` y biblioteca en `/biblioteca`
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-05
 > **Objetivo:** Reemplazar la Home actual (que es la biblioteca) por la landing de `references/templates/home-about` en `/`, y mover la biblioteca a `/biblioteca`.

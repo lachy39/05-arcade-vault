@@ -9,7 +9,7 @@ Arcade Vault: an online game platform where players compete for the highest scor
 ## Current state
 
 - **SPEC 01 (implemented):** MVP with 5 screens, mock data, simulated session and scores in `localStorage`. There is no backend, real auth or playable game yet.
-- **SPEC 02 (draft, not implemented):** replaces `/` with the landing page from `references/templates/home-about` and moves the library to `/biblioteca`. Until it is implemented, `/` is still the library. About is a later spec.
+- **SPEC 02 (approved, not implemented):** replaces `/` with the landing page from `references/templates/home-about` and moves the library to `/biblioteca`. Until it is implemented, `/` is still the library. About is a later spec.
 - `references/templates/home-about` is a design reference (React + Babel prototype with `home.jsx`, `about.jsx`, `nav.jsx`, `styles.css`), not production code. It is excluded from lint.
 
 ## Routes
