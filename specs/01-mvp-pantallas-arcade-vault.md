@@ -1,6 +1,6 @@
 # SPEC 01 — MVP de Arcade Vault: las 5 pantallas del prototipo en Next.js
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** ninguna (el scaffold y los estilos de `app/globals.css` ya existen)
 > **Fecha:** 2026-12-05
 > **Objetivo:** Portar a Next.js (App Router, TypeScript) las pantallas de `references/templates` (biblioteca, detalle, reproductor, auth y salón de la fama) con datos mock, sesión simulada y puntuaciones guardadas en `localStorage`.
@@ -112,37 +112,37 @@ Cada paso deja la app arrancable con `npm run dev`. Los pasos 5 a 8 pueden enlaz
 
 ## Criterios de aceptación
 
-- [ ] `npm run lint` termina sin errores.
-- [ ] `npm run build` termina sin errores ni avisos de *blocking prerender*.
-- [ ] La ruta `/` muestra 8 tarjetas de juego con portada, categoría, descripción y mejor puntuación.
-- [ ] Escribir "serp" en el buscador deja solo la tarjeta de SERPENTINA.
-- [ ] El chip `PUZZLE` deja solo la tarjeta de CAÍDA.
-- [ ] Una búsqueda sin coincidencias muestra el texto `NO HAY RESULTADOS`.
-- [ ] Pulsar una tarjeta o su botón `JUGAR` navega a `/juegos/<id>`.
-- [ ] `/juegos/<id>` muestra portada, etiquetas, descripción, estadísticas y 10 filas de ranking.
-- [ ] `/juegos/no-existe` muestra la página 404.
-- [ ] `JUGAR AHORA` navega a `/juegos/<id>/jugar`. `VOLVER AL VAULT` navega a `/`.
-- [ ] En el reproductor la puntuación empieza en 0 y aumenta mientras no hay pausa ni fin de partida.
-- [ ] `PAUSA` detiene la puntuación y muestra `EN PAUSA`. `REANUDAR` la retoma.
-- [ ] `FIN` abre el modal `FIN DEL JUEGO` con la puntuación final.
-- [ ] `JUGAR DE NUEVO` reinicia puntuación, vidas y nivel a 0, 3 y 01.
-- [ ] `SALIR` navega a `/juegos/<id>`. `VOLVER AL VAULT` navega a `/`.
-- [ ] Guardar una puntuación muestra `PUNTUACIÓN GUARDADA_` y crea una entrada en `localStorage["av:v1:scores"]`.
-- [ ] Tras guardar una puntuación que supera a la décima del ranking sembrado, aparece en `/juegos/<id>` y en `/salon` con ese juego seleccionado.
-- [ ] Recargar la página conserva las puntuaciones guardadas.
-- [ ] En `/auth`, entrar con usuario `kai` guarda `{ "name": "KAI" }` en `av:v1:user`, redirige a `/` y el nav muestra `KAI ▾`.
-- [ ] Entrar con el usuario vacío usa el nombre `PLAYER1`. Los nombres se recortan a 10 caracteres.
-- [ ] `JUGAR COMO INVITADO` redirige a `/` sin crear `av:v1:user`.
-- [ ] Pulsar `KAI ▾` cierra la sesión: borra `av:v1:user` y el nav vuelve a mostrar `Iniciar Sesión`.
-- [ ] La sesión persiste tras recargar la página.
-- [ ] En el reproductor el nombre inicial es el del usuario, o `INVITADO` sin sesión.
-- [ ] `/salon` muestra podio con los 3 primeros, tabla de 12 filas y una pestaña por cada uno de los 8 juegos.
-- [ ] En `/salon`, con sesión iniciada y sin puntuaciones propias en el juego elegido, aparece el mensaje `TODAVÍA NO HAS JUGADO ESTE JUEGO`. Con puntuaciones propias aparece la mejor.
-- [ ] Sin sesión, `/salon` no muestra la sección "tu mejor marca".
-- [ ] En ancho móvil (≤ 768 px) el botón `≡` abre el panel lateral y pulsar el fondo lo cierra.
-- [ ] El enlace activo del nav se resalta: Biblioteca en `/`, `/juegos/*`; Salón de la Fama en `/salon`.
-- [ ] La consola del navegador no muestra errores de hidratación en ninguna de las 5 rutas.
-- [ ] Con `localStorage` bloqueado o con JSON corrupto, la app sigue funcionando sin sesión y sin puntuaciones propias.
+- [x] `npm run lint` termina sin errores.
+- [x] `npm run build` termina sin errores ni avisos de *blocking prerender*.
+- [x] La ruta `/` muestra 8 tarjetas de juego con portada, categoría, descripción y mejor puntuación.
+- [x] Escribir "serp" en el buscador deja solo la tarjeta de SERPENTINA.
+- [x] El chip `PUZZLE` deja solo la tarjeta de CAÍDA.
+- [x] Una búsqueda sin coincidencias muestra el texto `NO HAY RESULTADOS`.
+- [x] Pulsar una tarjeta o su botón `JUGAR` navega a `/juegos/<id>`.
+- [x] `/juegos/<id>` muestra portada, etiquetas, descripción, estadísticas y 10 filas de ranking.
+- [x] `/juegos/no-existe` muestra la página 404.
+- [x] `JUGAR AHORA` navega a `/juegos/<id>/jugar`. `VOLVER AL VAULT` navega a `/`.
+- [x] En el reproductor la puntuación empieza en 0 y aumenta mientras no hay pausa ni fin de partida.
+- [x] `PAUSA` detiene la puntuación y muestra `EN PAUSA`. `REANUDAR` la retoma.
+- [x] `FIN` abre el modal `FIN DEL JUEGO` con la puntuación final.
+- [x] `JUGAR DE NUEVO` reinicia puntuación, vidas y nivel a 0, 3 y 01.
+- [x] `SALIR` navega a `/juegos/<id>`. `VOLVER AL VAULT` navega a `/`.
+- [x] Guardar una puntuación muestra `PUNTUACIÓN GUARDADA_` y crea una entrada en `localStorage["av:v1:scores"]`.
+- [x] Tras guardar una puntuación que supera a la décima del ranking sembrado, aparece en `/juegos/<id>` y en `/salon` con ese juego seleccionado.
+- [x] Recargar la página conserva las puntuaciones guardadas.
+- [x] En `/auth`, entrar con usuario `kai` guarda `{ "name": "KAI" }` en `av:v1:user`, redirige a `/` y el nav muestra `KAI ▾`.
+- [x] Entrar con el usuario vacío usa el nombre `PLAYER1`. Los nombres se recortan a 10 caracteres.
+- [x] `JUGAR COMO INVITADO` redirige a `/` sin crear `av:v1:user`.
+- [x] Pulsar `KAI ▾` cierra la sesión: borra `av:v1:user` y el nav vuelve a mostrar `Iniciar Sesión`.
+- [x] La sesión persiste tras recargar la página.
+- [x] En el reproductor el nombre inicial es el del usuario, o `INVITADO` sin sesión.
+- [x] `/salon` muestra podio con los 3 primeros, tabla de 12 filas y una pestaña por cada uno de los 8 juegos.
+- [x] En `/salon`, con sesión iniciada y sin puntuaciones propias en el juego elegido, aparece el mensaje `TODAVÍA NO HAS JUGADO ESTE JUEGO`. Con puntuaciones propias aparece la mejor.
+- [x] Sin sesión, `/salon` no muestra la sección "tu mejor marca".
+- [x] En ancho móvil (≤ 768 px) el botón `≡` abre el panel lateral y pulsar el fondo lo cierra.
+- [x] El enlace activo del nav se resalta: Biblioteca en `/`, `/juegos/*`; Salón de la Fama en `/salon`.
+- [x] La consola del navegador no muestra errores de hidratación en ninguna de las 5 rutas.
+- [x] Con `localStorage` bloqueado o con JSON corrupto, la app sigue funcionando sin sesión y sin puntuaciones propias.
 
 ## Decisiones tomadas y descartadas
 
