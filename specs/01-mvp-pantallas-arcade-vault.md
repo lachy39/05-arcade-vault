@@ -1,6 +1,6 @@
 # SPEC 01 — MVP de Arcade Vault: las 5 pantallas del prototipo en Next.js
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** ninguna (el scaffold y los estilos de `app/globals.css` ya existen)
 > **Fecha:** 2026-12-05
 > **Objetivo:** Portar a Next.js (App Router, TypeScript) las pantallas de `references/templates` (biblioteca, detalle, reproductor, auth y salón de la fama) con datos mock, sesión simulada y puntuaciones guardadas en `localStorage`.
