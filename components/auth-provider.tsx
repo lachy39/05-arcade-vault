@@ -8,7 +8,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { USER_KEY, parseUser, readRaw, writeUser, type User } from "@/lib/storage";
+import { CHANGE_EVENT, USER_KEY, parseUser, readRaw, writeUser, type User } from "@/lib/storage";
 
 interface AuthContextValue {
   user: User | null;
@@ -17,9 +17,6 @@ interface AuthContextValue {
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
-
-// Evento propio para avisar a esta pestaña; el evento nativo "storage" solo llega a las demás.
-const CHANGE_EVENT = "av:storage";
 
 function subscribe(onChange: () => void) {
   const onStorage = (e: StorageEvent) => {

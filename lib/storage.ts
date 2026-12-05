@@ -7,6 +7,9 @@ export interface User {
 export const USER_KEY = "av:v1:user";
 export const SCORES_KEY = "av:v1:scores";
 
+// Evento propio para avisar a esta pestaña; el evento nativo "storage" solo llega a las demás.
+export const CHANGE_EVENT = "av:storage";
+
 function getStore(): Storage | null {
   try {
     return typeof window === "undefined" ? null : window.localStorage;
@@ -70,6 +73,7 @@ export function appendScore(score: SavedScore): void {
     const all = parseScores(store.getItem(SCORES_KEY));
     all.push(score);
     store.setItem(SCORES_KEY, JSON.stringify(all));
+    window.dispatchEvent(new Event(CHANGE_EVENT));
   } catch {
     // almacenamiento bloqueado: la puntuación no se persiste
   }
