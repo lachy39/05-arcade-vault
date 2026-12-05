@@ -1,6 +1,6 @@
 # SPEC 02 — Home: landing page del template en `/` y biblioteca en `/biblioteca`
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-05
 > **Objetivo:** Reemplazar la Home actual (que es la biblioteca) por la landing de `references/templates/home-about` en `/`, y mover la biblioteca a `/biblioteca`.
@@ -79,28 +79,28 @@ Cada paso deja la app arrancable con `npm run dev`.
 
 ## Criterios de aceptación
 
-- [ ] `npm run lint` termina sin errores.
-- [ ] `npm run build` termina sin errores ni avisos de *blocking prerender*.
-- [ ] `/` muestra el hero con `EL ARCADE`, `CLÁSICO ESTÁ`, `DE VUELTA` y las 8 siluetas decorativas.
-- [ ] `▶ EXPLORAR JUEGOS` navega a `/biblioteca`. `✦ CREAR CUENTA` navega a `/auth`.
-- [ ] La sección `// 01` muestra 4 tarjetas: `JUEGOS CLÁSICOS`, `100% GRATIS`, `LADDER BOARDS`, `SIEMPRE CRECIENDO`, cada una con su icono pixel y color.
-- [ ] La sección `// 02` muestra exactamente 6 tarjetas mini, con las portadas de los 6 primeros juegos de `GAMES`.
-- [ ] Pulsar una tarjeta mini navega a `/juegos/<id>`. `VER TODOS LOS JUEGOS →` navega a `/biblioteca`.
-- [ ] La banda de estadísticas muestra `8` (igual a `GAMES.length`), `4` categorías y `GLOBAL`.
-- [ ] `// 03` muestra 7 filas en `ÚLTIMAS PUNTUACIONES` y 5 filas en `TOP JUGADORES · HOY`. La primera fila del top tiene estilo dorado.
-- [ ] Los nombres de juego del ticker coinciden con los títulos de `GAMES`.
-- [ ] `VER SALÓN →` navega a `/salon`.
-- [ ] `// 04` muestra `JUGADOR VAULT`, `$0 / SIEMPRE`, 6 ventajas y 3 preguntas de FAQ. `EMPEZAR GRATIS →` navega a `/auth`.
-- [ ] `INSERTAR MONEDA →` navega a `/biblioteca`.
-- [ ] Las secciones con `.reveal` empiezan ocultas y reciben la clase `in` al entrar en pantalla al hacer scroll.
-- [ ] `/biblioteca` muestra la biblioteca de la SPEC 01 sin cambios: buscador, chips y 8 tarjetas.
-- [ ] El nav muestra `Inicio`, `Biblioteca`, `Salón de la Fama` y `Acerca de`, en ese orden, en escritorio y en el panel móvil.
-- [ ] `Inicio` está resaltado solo en `/`. `Biblioteca` está resaltado en `/biblioteca` y `/juegos/<id>`.
-- [ ] `Acerca de` navega a `/acerca`, que muestra la página 404 hasta la spec del About.
-- [ ] `VOLVER AL VAULT` (detalle y reproductor) y `VOLVER A LA BIBLIOTECA` (salón) navegan a `/biblioteca`.
-- [ ] Iniciar sesión en `/auth` sigue redirigiendo a `/`.
-- [ ] En ancho móvil (≤ 768 px) no hay desbordamiento horizontal en `/` y las rejillas colapsan: features a 2 y 1 columna, mini-cards a 3 y 2.
-- [ ] La consola del navegador no muestra errores de hidratación en `/` ni en `/biblioteca`.
+- [x] `npm run lint` termina sin errores.
+- [x] `npm run build` termina sin errores ni avisos de *blocking prerender*.
+- [x] `/` muestra el hero con `EL ARCADE`, `CLÁSICO ESTÁ`, `DE VUELTA` y las 8 siluetas decorativas.
+- [x] `▶ EXPLORAR JUEGOS` navega a `/biblioteca`. `✦ CREAR CUENTA` navega a `/auth`.
+- [x] La sección `// 01` muestra 4 tarjetas: `JUEGOS CLÁSICOS`, `100% GRATIS`, `LADDER BOARDS`, `SIEMPRE CRECIENDO`, cada una con su icono pixel y color.
+- [x] La sección `// 02` muestra exactamente 6 tarjetas mini, con las portadas de los 6 primeros juegos de `GAMES`.
+- [x] Pulsar una tarjeta mini navega a `/juegos/<id>`. `VER TODOS LOS JUEGOS →` navega a `/biblioteca`.
+- [x] La banda de estadísticas muestra `8` (igual a `GAMES.length`), `4` categorías y `GLOBAL`.
+- [x] `// 03` muestra 7 filas en `ÚLTIMAS PUNTUACIONES` y 5 filas en `TOP JUGADORES · HOY`. La primera fila del top tiene estilo dorado.
+- [x] Los nombres de juego del ticker coinciden con los títulos de `GAMES`.
+- [x] `VER SALÓN →` navega a `/salon`.
+- [x] `// 04` muestra `JUGADOR VAULT`, `$0 / SIEMPRE`, 6 ventajas y 3 preguntas de FAQ. `EMPEZAR GRATIS →` navega a `/auth`.
+- [x] `INSERTAR MONEDA →` navega a `/biblioteca`.
+- [x] Las secciones con `.reveal` empiezan ocultas y reciben la clase `in` al entrar en pantalla al hacer scroll.
+- [x] `/biblioteca` muestra la biblioteca de la SPEC 01 sin cambios: buscador, chips y 8 tarjetas.
+- [x] El nav muestra `Inicio`, `Biblioteca`, `Salón de la Fama` y `Acerca de`, en ese orden, en escritorio y en el panel móvil.
+- [x] `Inicio` está resaltado solo en `/`. `Biblioteca` está resaltado en `/biblioteca` y `/juegos/<id>`.
+- [x] `Acerca de` navega a `/acerca`, que muestra la página 404 hasta la spec del About.
+- [x] `VOLVER AL VAULT` (detalle y reproductor) y `VOLVER A LA BIBLIOTECA` (salón) navegan a `/biblioteca`.
+- [x] Iniciar sesión en `/auth` sigue redirigiendo a `/`.
+- [x] En ancho móvil (≤ 768 px) no hay desbordamiento horizontal en `/` y las rejillas colapsan: features a 2 y 1 columna, mini-cards a 3 y 2.
+- [x] La consola del navegador no muestra errores de hidratación en `/` ni en `/biblioteca`.
 
 ## Decisiones tomadas y descartadas
 

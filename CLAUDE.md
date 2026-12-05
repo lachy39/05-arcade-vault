@@ -9,20 +9,22 @@ Arcade Vault: an online game platform where players compete for the highest scor
 ## Current state
 
 - **SPEC 01 (implemented):** MVP with 5 screens, mock data, simulated session and scores in `localStorage`. There is no backend, real auth or playable game yet.
-- **SPEC 02 (approved, not implemented):** replaces `/` with the landing page from `references/templates/home-about` and moves the library to `/biblioteca`. Until it is implemented, `/` is still the library. About is a later spec.
+- **SPEC 02 (implemented):** `/` is the landing page from `references/templates/home-about` and the library moved to `/biblioteca`. The nav links to `/acerca`, which returns 404 until the About spec exists.
+- Known, from SPEC 01: in `next dev`, `/juegos/[id]` and `/juegos/[id]/jugar` log a `params accessed outside of <Suspense>` error (`instant-shell-url-data`) in the browser console. `npm run build` is clean.
 - `references/templates/home-about` is a design reference (React + Babel prototype with `home.jsx`, `about.jsx`, `nav.jsx`, `styles.css`), not production code. It is excluded from lint.
 
 ## Routes
 
 | Route | Behavior |
 | ----- | -------- |
-| `/` | Library: search box, category chips (`TODOS`, `ARCADE`, `PUZZLE`, `SHOOTER`, `VERSUS`), grid of 8 game cards (`components/library.tsx`). |
+| `/` | Landing (`components/home.tsx`, server component): hero with floating silhouettes, `// 01` features, `// 02` six mini game cards, stats band, `// 03` live activity (mock), `// 04` pricing + FAQ, final CTA. Sections with `.reveal` get `.in` from `RevealObserver`. |
+| `/biblioteca` | Library: search box, category chips (`TODOS`, `ARCADE`, `PUZZLE`, `SHOOTER`, `VERSUS`), grid of 8 game cards (`components/library.tsx`). |
 | `/juegos/[id]` | Game detail with a 10-row ranking. Static (`generateStaticParams`); unknown id calls `notFound()`. |
 | `/juegos/[id]/jugar` | Player with a simulated game: score rises by itself, pause, `FIN`, game-over modal, save score. Level is derived from the score (`floor(score / 2500) + 1`); lives are decorative. |
 | `/auth` | Fake login/sign-up tabs plus "play as guest". Social buttons do nothing. No validation. |
 | `/salon` | Hall of fame: tab per game, podium, 12-row table, "your best score" row when signed in. |
 
-`app/layout.tsx` wraps everything in `AuthProvider` with `Nav` (mobile side panel, active link via `usePathname`) and `Footer`. Fonts (Press Start 2P, JetBrains Mono, Courier Prime) load through `next/font`.
+`app/layout.tsx` wraps everything in `AuthProvider` with `Nav` (4 links: `Inicio`, `Biblioteca`, `Salón de la Fama`, `Acerca de`; mobile side panel; active link via `usePathname`, `Biblioteca` also active on `/juegos/*`) and `Footer`. Login redirects to `/`. Fonts (Press Start 2P, JetBrains Mono, Courier Prime) load through `next/font`.
 
 ## Code layout
 
@@ -30,7 +32,8 @@ Arcade Vault: an online game platform where players compete for the highest scor
 - `lib/scores.ts`: `seededScores` (deterministic rankings, no `Math.random()`) and `mergeRankings` (seeded rows plus saved scores).
 - `lib/storage.ts`: safe `localStorage` access. Missing, corrupt or blocked storage is treated as "no data" and never throws.
 - `lib/use-saved-scores.ts`: client hook for saved scores.
-- `components/`: `auth-provider`, `auth-form`, `nav`, `footer`, `library`, `game-card`, `leaderboard`, `game-player`, `hall-of-fame`.
+- `lib/home-data.ts`: static mock for the landing (`LATEST_SCORES`, `TOP_PLAYERS`). Game names come from `GAMES` by `gameId`; "hace 2 min" texts are fixed.
+- `components/`: `auth-provider`, `auth-form`, `nav`, `footer`, `library`, `game-card`, `leaderboard`, `game-player`, `hall-of-fame`, `home`, `floating-silhouettes`, `feature-icon`, `reveal-observer` (the only client component of the landing).
 - `app/globals.css`: all styles as plain CSS classes (neon theme, covers, player, salon). Tailwind is imported, but the UI uses these classes. Reuse them; if a prototype class is missing, copy it from `references/templates/*/styles.css`.
 
 ## Persistence
