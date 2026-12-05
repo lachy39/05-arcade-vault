@@ -1,6 +1,6 @@
 # SPEC 03 — About: página `/acerca` del template con formulario de contacto simulado
 
-> **Estado:** Aprobada
+> **Estado:** Implementada
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-05
 > **Objetivo:** Crear la página `/acerca` copiando `about.jsx` de `references/templates/home-about` (sección "Acerca de" y formulario de contacto), con el envío simulado y sin enviar ningún correo real.
@@ -71,24 +71,24 @@ Cada paso deja la app arrancable con `npm run dev`.
 
 ## Criterios de aceptación
 
-- [ ] `npm run lint` termina sin errores.
-- [ ] `npm run build` termina sin errores ni avisos de *blocking prerender*.
-- [ ] `/acerca` ya no devuelve 404 y muestra el título `ACERCA DE ARCADE VAULT` y el párrafo de misión del template.
-- [ ] Se muestran exactamente 3 destacados, con los textos y colores del template (magenta, cyan, green) y su icono pixel.
-- [ ] Entre ambas secciones aparece el divisor con 24 píxeles animados.
-- [ ] La sección de contacto muestra `CONTÁCTANOS`, el texto de introducción y los 3 avisos: `RESPUESTA EN 24-48H`, `SUGERENCIAS BIENVENIDAS`, `SIN SPAM, JAMÁS`.
-- [ ] El formulario tiene los campos `NOMBRE`, `CORREO ELECTRÓNICO` (`type="email"`) y `MENSAJE`, con los placeholders del template.
-- [ ] Enviar con cualquier campo vacío o solo con espacios activa la clase `shake` y no muestra la terminal. La clase se quita a los 400 ms.
-- [ ] Enviar con los 3 campos completos muestra la terminal `VAULT-OS // TERMINAL` con `MENSAJE RECIBIDO. TE RESPONDEREMOS PRONTO. GRACIAS, <NOMBRE EN MAYÚSCULAS>.`
-- [ ] `ENVIAR OTRO MENSAJE` vuelve al formulario con los 3 campos vacíos.
-- [ ] Enviar el formulario no genera ninguna petición de red (pestaña Network vacía) ni escribe en `localStorage`.
-- [ ] Un correo sin formato válido (p. ej. `abc`) lo detiene la validación nativa del navegador.
-- [ ] Las secciones con `.reveal` (divisor y contacto) empiezan ocultas y reciben la clase `in` al entrar en pantalla.
-- [ ] En `/acerca` el enlace `Acerca de` del nav está resaltado en escritorio y en el panel móvil. `Inicio`, `Biblioteca` y `Salón de la Fama` no.
-- [ ] En ancho móvil (≤ 900 px) el contacto pasa a una columna, y a ≤ 820 px los destacados pasan a una columna.
-- [ ] En ancho móvil (≤ 768 px) no hay desbordamiento horizontal en `/acerca`.
-- [ ] La consola del navegador no muestra errores de hidratación en `/acerca`.
-- [ ] `/` y `/biblioteca` siguen funcionando sin cambios.
+- [x] `npm run lint` termina sin errores.
+- [x] `npm run build` termina sin errores ni avisos de *blocking prerender*.
+- [x] `/acerca` ya no devuelve 404 y muestra el título `ACERCA DE ARCADE VAULT` y el párrafo de misión del template.
+- [x] Se muestran exactamente 3 destacados, con los textos y colores del template (magenta, cyan, green) y su icono pixel.
+- [x] Entre ambas secciones aparece el divisor con 24 píxeles animados.
+- [x] La sección de contacto muestra `CONTÁCTANOS`, el texto de introducción y los 3 avisos: `RESPUESTA EN 24-48H`, `SUGERENCIAS BIENVENIDAS`, `SIN SPAM, JAMÁS`.
+- [x] El formulario tiene los campos `NOMBRE`, `CORREO ELECTRÓNICO` (`type="email"`) y `MENSAJE`, con los placeholders del template.
+- [x] Enviar con cualquier campo vacío o solo con espacios activa la clase `shake` y no muestra la terminal. La clase se quita a los 400 ms.
+- [x] Enviar con los 3 campos completos muestra la terminal `VAULT-OS // TERMINAL` con `MENSAJE RECIBIDO. TE RESPONDEREMOS PRONTO. GRACIAS, <NOMBRE EN MAYÚSCULAS>.`
+- [x] `ENVIAR OTRO MENSAJE` vuelve al formulario con los 3 campos vacíos.
+- [x] Enviar el formulario no genera ninguna petición de red (pestaña Network vacía) ni escribe en `localStorage`.
+- [x] Un correo sin formato válido (p. ej. `abc`) lo detiene la validación nativa del navegador.
+- [x] Las secciones con `.reveal` (divisor y contacto) empiezan ocultas y reciben la clase `in` al entrar en pantalla.
+- [x] En `/acerca` el enlace `Acerca de` del nav está resaltado en escritorio y en el panel móvil. `Inicio`, `Biblioteca` y `Salón de la Fama` no.
+- [x] En ancho móvil (≤ 900 px) el contacto pasa a una columna, y a ≤ 820 px los destacados pasan a una columna.
+- [x] En ancho móvil (≤ 768 px) no hay desbordamiento horizontal en `/acerca`.
+- [x] La consola del navegador no muestra errores de hidratación en `/acerca`.
+- [x] `/` y `/biblioteca` siguen funcionando sin cambios.
 
 ## Decisiones tomadas y descartadas
 
